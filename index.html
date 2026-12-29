@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080912">
+<meta name="description" content="Join NEXORA SMP — play, survive, grow and build together.">
+<title>NEXORA SMP | Official Minecraft Server</title>
+<style>
+:root{--bg:#080912;--panel:#111629;--cyan:#00eaff;--purple:#a855f7;--text:#f7f7ff;--muted:#aeb3c8;--line:#29304a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.nav{position:sticky;top:0;z-index:10;background:#080912ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1150px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:950;letter-spacing:1.5px;font-size:1.25rem;color:var(--cyan);text-shadow:0 0 18px #00eaff66}
+.links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.links a{font-size:.9rem;color:#d9dced}.links a:hover{color:var(--cyan)}
+.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:8px;padding:7px 11px}
+.hero{min-height:570px;display:grid;place-items:center;text-align:center;padding:80px 22px;background:radial-gradient(ellipse at 50% 90%,#48206c 0,transparent 48%),radial-gradient(ellipse at 15% 15%,#06445a66 0,transparent 40%),linear-gradient(135deg,#080912,#11152b)}
+.hero-content{max-width:850px}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:4px;font-size:.78rem}
+h1{font-size:clamp(3rem,9vw,6.7rem);line-height:1.02;margin:18px 0;font-weight:1000;letter-spacing:-3px;text-shadow:0 0 26px #00eaff55}
+h1 span{color:var(--purple)}
+.hero p{color:var(--muted);font-size:1.05rem;letter-spacing:2px;margin:0 auto 28px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:9px;padding:12px 20px;background:linear-gradient(100deg,#00bcd9,#8745e8);color:white;font-weight:850;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 24px #00eaff55}
+.btn.secondary{background:#171c31;border:1px solid #454064}
+section{max-width:1100px;margin:auto;padding:78px 22px}
+.section-title{text-align:center;font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:12px}
+.section-title span{color:var(--cyan)}
+.subtitle{text-align:center;color:var(--muted);margin:0 auto 32px;max-width:650px}
+.panel{background:linear-gradient(145deg,#141a30,#0e1222);border:1px solid #303958;border-radius:17px;padding:27px;box-shadow:0 12px 45px #0005}
+.join-panel{max-width:720px;margin:auto;text-align:center}
+.server-address{font-size:clamp(1.1rem,4vw,1.65rem);font-weight:900;color:var(--cyan);overflow-wrap:anywhere;margin:16px 0}
+.status-row{display:flex;justify-content:center;align-items:center;gap:9px;color:var(--muted);margin:14px 0 22px}
+.dot{width:10px;height:10px;border-radius:50%;background:#888;display:inline-block}
+.dot.online{background:#35e879;box-shadow:0 0 12px #35e879}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:23px}
+.card .emoji{font-size:1.8rem}.card h3{color:#d6a5ff;margin:8px 0}.card p{color:var(--muted);font-size:.95rem}
+.rules{max-width:760px;margin:auto}.rules li{padding:10px 0;border-bottom:1px solid #ffffff12;color:#d6d9e8}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.step{padding:20px;border:1px solid var(--line);border-radius:12px;background:#101426}
+.step b{display:block;color:var(--cyan);margin-bottom:6px}
+.community{text-align:center;background:radial-gradient(ellipse at center,#321b52,#101326 70%);border:1px solid #39285b;border-radius:18px;padding:40px 20px}
+.note{font-size:.83rem;color:#8790a9;margin-top:14px}
+footer{text-align:center;border-top:1px solid var(--line);padding:28px 20px;color:#8790a9;font-size:.9rem}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#17223a;border:1px solid var(--cyan);padding:11px 17px;border-radius:9px;transition:.25s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.links{display:none;position:absolute;top:61px;left:0;right:0;padding:18px 22px;background:#0b0e1b;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.hero{min-height:500px}h1{letter-spacing:-1px}}
+</style>
+</head>
+<body>
+<!-- SETUP: replace the two values below with your real server address and Discord invite. -->
+<script>
+const CONFIG = {
+  serverAddress: "nexora.mcsh.gg",
+  discordInvite: "https://discord.gg/dSYQhz8xw",
+  edition: "Java Edition"
+};
+</script>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#home">✦ NEXORA SMP</a>
+    <button class="menu" id="menuBtn" aria-label="Toggle navigation">MENU</button>
+    <nav class="links" id="navLinks">
+      <a href="#home">Home</a><a href="#join">Join</a><a href="#features">Features</a>
+      <a href="#rules">Rules</a><a href="#discord">Discord</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="eyebrow">YOUR WORLD. YOUR STORY.</div>
+      <h1>NEXORA <span>SMP</span></h1>
+      <p>PLAY • SURVIVE • GROW • TOGETHER</p>
+      <div class="actions">
+        <a class="btn" href="#join">JOIN THE SERVER</a>
+        <a class="btn secondary" href="#features">EXPLORE NEXORA</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <h2 class="section-title">READY TO <span>PLAY?</span></h2>
+    <p class="subtitle">Bring your friends, start your adventure and make your mark on NEXORA.</p>
+    <div class="panel join-panel">
+      <div class="eyebrow">SERVER ADDRESS</div>
+      <div class="server-address" id="serverAddress">YOUR_SERVER_IP</div>
+      <button class="btn" id="copyBtn">COPY SERVER ADDRESS</button>
+      <div class="status-row"><span class="dot" id="statusDot"></span><span id="serverStatus">Status not checked yet</span></div>
+      <button class="btn secondary" id="refreshStatus">CHECK SERVER STATUS</button>
+      <p class="note" id="editionText">Java Edition · Add your server address in the setup section of this file.</p>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2 class="section-title">WHY <span>NEXORA?</span></h2>
+    <p class="subtitle">A community-focused survival experience with room to build, trade and compete.</p>
+    <div class="grid">
+      <article class="card"><div class="emoji">🌍</div><h3>Survival World</h3><p>Explore, gather resources and create your own place in the world.</p></article>
+      <article class="card"><div class="emoji">💰</div><h3>Economy</h3><p>Trade, earn money and use the server shop.</p></article>
+      <article class="card"><div class="emoji">⚔️</div><h3>Player Choice PvP</h3><p>Use the server's PvP toggle to manage your PvP preference.</p></article>
+      <article class="card"><div class="emoji">🧱</div><h3>Build Anything</h3><p>Make a base, start a project and shape the shared world.</p></article>
+      <article class="card"><div class="emoji">🤝</div><h3>Community</h3><p>Meet other players and team up for adventures.</p></article>
+      <article class="card"><div class="emoji">🎮</div><h3>Paper Server</h3><p>A Java survival server powered by Paper.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">HOW TO <span>JOIN</span></h2>
+    <p class="subtitle">Get into the world in three simple steps.</p>
+    <div class="steps">
+      <div class="step"><b>01 · OPEN MINECRAFT</b>Launch Minecraft Java Edition.</div>
+      <div class="step"><b>02 · ADD SERVER</b>Choose Multiplayer, then Add Server.</div>
+      <div class="step"><b>03 · CONNECT</b>Enter the server address above and join.</div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2 class="section-title">COMMUNITY <span>RULES</span></h2>
+    <p class="subtitle">Help keep NEXORA welcoming and enjoyable for everyone.</p>
+    <div class="panel rules"><ol>
+      <li>Respect other players and staff.</li>
+      <li>No cheating, hacked clients or unfair exploits.</li>
+      <li>No harassment, hate speech or threats.</li>
+      <li>Do not spam chat or advertise without permission.</li>
+      <li>Do not exploit bugs; report them to staff.</li>
+      <li>Respect other players' builds and belongings.</li>
+    </ol><p class="note">Replace these example rules with your official server rules if needed.</p></div>
+  </section>
+
+  <section id="discord">
+    <div class="community">
+      <div class="eyebrow">STAY CONNECTED</div>
+      <h2 class="section-title" style="margin-top:10px">JOIN OUR <span>COMMUNITY</span></h2>
+      <p class="subtitle">Get updates, talk with players and keep up with NEXORA news.</p>
+      <a class="btn" id="discordBtn" href="#" target="_blank" rel="noopener">JOIN DISCORD</a>
+      <p class="note" id="discordNote"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong style="color:var(--cyan)">NEXORA SMP</strong>
+  <p>PLAY • SURVIVE • GROW • TOGETHER</p>
+  <p style="margin-top:8px">© <span id="year"></span> NEXORA SMP</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+$("year").textContent = new Date().getFullYear();
+$("serverAddress").textContent = CONFIG.serverAddress;
+$("editionText").textContent = CONFIG.edition + " · Check your Minecraft version with the server staff.";
+
+function toast(message) {
+  $("toast").textContent = message;
+  $("toast").classList.add("show");
+  setTimeout(() => $("toast").classList.remove("show"), 2300);
+}
+
+$("copyBtn").addEventListener("click", async () => {
+  if (CONFIG.serverAddress === "YOUR_SERVER_IP") {
+    toast("Set your real server IP in the CONFIG section first.");
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(CONFIG.serverAddress);
+    toast("Server address copied!");
+  } catch {
+    toast("Copy this address: " + CONFIG.serverAddress);
+  }
+});
+
+async function checkStatus() {
+  const dot = $("statusDot");
+  $("serverStatus").textContent = "Checking server…";
+  dot.className = "dot";
+  if (CONFIG.serverAddress === "YOUR_SERVER_IP") {
+    $("serverStatus").textContent = "Add your server IP to enable live status.";
+    return;
+  }
+  try {
+    const response = await fetch("https://api.mcstatus.io/v2/status/java/" + encodeURIComponent(CONFIG.serverAddress));
+    if (!response.ok) throw new Error("Status service unavailable");
+    const data = await response.json();
+    if (data.online) {
+      dot.className = "dot online";
+      const online = data.players?.online ?? 0;
+      const max = data.players?.max ?? "?";
+      $("serverStatus").textContent = `Online · ${online}/${max} players`;
+    } else {
+      $("serverStatus").textContent = "Offline";
+    }
+  } catch {
+    $("serverStatus").textContent = "Could not retrieve status. Try again later.";
+  }
+}
+$("refreshStatus").addEventListener("click", checkStatus);
+
+if (CONFIG.discordInvite !== "YOUR_DISCORD_INVITE") {
+  $("discordBtn").href = CONFIG.discordInvite;
+} else {
+  $("discordBtn").addEventListener("click", event => {
+    event.preventDefault();
+    toast("Add your Discord invite in the CONFIG section first.");
+  });
+  $("discordNote").textContent = "Add your Discord invite in the CONFIG section of this file.";
+}
+
+$("menuBtn").addEventListener("click", () => $("navLinks").classList.toggle("open"));
+$("navLinks").querySelectorAll("a").forEach(link =>
+  link.addEventListener("click", () => $("navLinks").classList.remove("open"))
+);
+</script>
+</body>
+</html>
